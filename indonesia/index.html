@@ -20,7 +20,7 @@ textarea{width:100%;font:inherit;border:1px solid #79988b;border-radius:10px;pad
 <header><div class="wrap"><div class="eyebrow">Java · Raja Ampat · Bali · Gili Air</div><h1>Indonesia,<br>three ways to go.</h1><p>One trip, three rhythms. Compare island time, nights on the move, and an estimated budget per person.</p><a href="#compare">Compare the routes</a></div></header>
 <main class="wrap">
 <section class="section" id="compare"><h2>Choose your pace</h2><p class="muted">The Jakarta wedding is on Saturday 24 April 2027. Choose a reef stay, a slower island break or time for both.</p><div id="timing" role="group" aria-label="Wedding timing"><button id="last">Wedding last</button> <button id="first">Wedding first</button></div><p id="timingInfo" aria-live="polite"></p><div id="options" class="grid" aria-label="Trip options"></div></section>
-<section class="section panel"><div class="eyebrow">Revision <span class="rev"></span> · Flight plan</div><h2 id="window"></h2><p id="flights"></p><p>Dates are fixed for comparison. Flights and transfer days are provisional. Check arrival dates, boat cutoffs and separate tickets before booking.</p><a href="#feedback" id="count">Review notes</a></section>
+<section class="section panel"><div class="eyebrow">Revision <span class="rev"></span> · Flight plan</div><h2 id="window"></h2><p id="flights"></p><p>Dates are fixed for comparison. Flights and transfer days are provisional. Check arrival dates, boat cutoffs and separate tickets before booking.</p><a href="#feedback" id="count">Review notes</a><p id="syncStatus" role="status">Notes stay on this device until you enable online saving.</p><button id="connectNotes">Share existing and future notes with the trip planner</button></section>
 <section class="section panel" id="packing"><div id="packTitle" class="eyebrow"></div><details><summary id="packCount">Packing list</summary><p class="muted" id="packInfo"></p><div id="packGrid"></div><div id="packNote"></div></details></section>
 <section class="layout section" aria-label="Itinerary and map">
 <div><h2 id="it-title">Day by day</h2><p id="route-summary" class="muted"></p><div id="days"></div></div>
@@ -28,10 +28,10 @@ textarea{width:100%;font:inherit;border:1px solid #79988b;border-radius:10px;pad
 </section>
 <section class="section panel"><h2>Estimated trip cost</h2><p class="muted">EUR per person, assuming two people share rooms and other joint costs. Includes international and domestic flights, accommodation, activities, meals, transfers and a 12% buffer. The option cards show a ±15% planning range.</p><ul class="budget" id="budget"></ul></section>
 <section class="section panel" id="feedback"><h2>Review notes · <span class="rev"></span></h2>
-<p>Use “Add note” on a route, flight plan, activity or budget. Drafts stay in this browser for this revision. Clear a field to remove its note.</p>
+<p>Use “Add note” on a route, flight plan, activity or budget. Enable online saving in the flight panel to share your notes privately with the planner. Clear a field to remove its note.</p>
 <div id="review"></div><p id="warning" role="status"></p>
 <button id="email">Open email draft</button> <button id="copy">Copy notes</button>
-<p>Send the draft to the trip planner’s connected Gmail inbox, then tell the assistant that feedback is ready. Or paste the notes into chat. Nothing is sent automatically. The next revision starts with empty notes.</p></section>
+<p>When your notes say “Saved online”, tell the planner to apply feedback. Email and copy are optional backups. The next revision starts with empty notes.</p></section>
 <section class="section sources"><h2>Before booking</h2><p>Check <a href="https://www.stayrajaampat.com/">Stay Raja Ampat</a> for island stays, ferries and visitor permits. Ask hosts about full board, boat pickup, currents and guide availability. For Gili Air, check <a href="https://www.bluewater-express.com/">fast boat schedules</a> and sea conditions.</p></section></main>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
@@ -155,6 +155,57 @@ const revision='02',key='indonesia-review-'+revision;
 document.querySelectorAll('.rev').forEach(n=>n.textContent=revision);
 let notes={};
 try{notes=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const endpoint='https://sdtlryaxuabudxathmxf.supabase.co/rest/v1/rpc/save_indonesia_notes';
+const publishable='sb_publishable_1DKh00nvlcusvXhU-QPQmg_Z852R03Y';
+const statusBox=el('syncStatus'), deviceKey='indonesia-device',pendingKey=key+'-pending';
+let timer,device,busy=false,retries=0;
+function syncStatus(msg){statusBox.textContent=msg;document.querySelectorAll('.syncHint').forEach(x=>x.textContent=msg)}
+function queueNotes(){
+ if(!device)return;
+ try{
+ const seq=Math.max(Date.now(),Number(localStorage.getItem(key+'-seq')||0)+1);
+ localStorage.setItem(key+'-seq',String(seq));
+ localStorage.setItem(pendingKey,JSON.stringify({v:revision,n:seq,items:notes}));
+ syncStatus('Waiting to sync…');clearTimeout(timer);timer=setTimeout(sendNotes,700);
+ }catch{syncStatus('Storage unavailable. Copy your notes before leaving.')}
+}
+async function sendNotes(){
+ if(!device||busy)return;
+ clearTimeout(timer);
+ const raw=localStorage.getItem(pendingKey);
+ if(!raw)return;
+ busy=true;
+ try{
+ const response=await fetch(endpoint,{method:'POST',headers:{apikey:publishable,'Content-Type':'application/json'},body:JSON.stringify({...JSON.parse(raw),device}),keepalive:true,signal:AbortSignal.timeout(12000)});
+ if(!response.ok||await response.json()!==true)throw Error();
+ retries=0;
+ if(localStorage.getItem(pendingKey)===raw){
+ localStorage.removeItem(pendingKey);syncStatus('Saved online · visible to the trip planner');
+ }else timer=setTimeout(sendNotes,0);
+ }catch{
+ syncStatus('Not synced yet · saved on this device. Retrying…');
+ timer=setTimeout(sendNotes,Math.min(60000,2000*2**retries++));
+ }finally{busy=false}
+}
+function connectNotes(){
+ try{
+ device=localStorage.getItem(deviceKey)||crypto.randomUUID();
+ localStorage.setItem(deviceKey,device);
+ el('connectNotes').hidden=true;
+ if(localStorage.getItem(pendingKey))sendNotes();
+ else if(Object.keys(notes).length)queueNotes();
+ else syncStatus('Online saving enabled for new notes');
+ }catch{device=null;syncStatus('Allow browser storage to sync notes.')}
+}
+el('connectNotes').onclick=connectNotes;
+try{if(localStorage.getItem(deviceKey))connectNotes()}catch{}
+window.addEventListener('online',sendNotes);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sendNotes()});
+window.addEventListener('storage',e=>{
+ if(e.key===key){notes=JSON.parse(e.newValue||'{}');review();render()}
+ if(e.key===pendingKey&&!e.newValue)syncStatus('Saved online · visible to the trip planner');
+});
+
 function review(){
  const items=Object.entries(notes);
  el('count').textContent='Review notes ('+items.length+')';
@@ -175,8 +226,8 @@ function note(label){
  const update=()=>s.textContent=notes[id]?'Edit note':'Add note';
  t.oninput=()=>{if(t.value.trim())notes[id]=t.value;else delete notes[id];
  try{localStorage.setItem(key,JSON.stringify(notes))}catch{el('warning').textContent='Storage unavailable. Copy your notes before leaving.'}
- update();review()};
- update();box.append(s,t);return box;
+ queueNotes();update();review()};
+ update();box.append(s,t,node("small",statusBox.textContent,"syncHint"));return box;
 }
 const stamp=(i,o=routes[selected])=>Date.parse('2027-04-24')+(i-o.it.indexOf(jakarta))*ms;
 const iso=i=>new Date(stamp(i)).toISOString().slice(0,10);
