@@ -19,8 +19,8 @@ textarea{width:100%;font:inherit;border:1px solid #79988b;border-radius:10px;pad
 <a class="skip" href="#compare">Skip to itineraries</a>
 <header><div class="wrap"><div class="eyebrow">Java · Raja Ampat · Bali · Gili Air</div><h1>Indonesia,<br>three ways to go.</h1><p>One trip, three rhythms. Compare island time, nights on the move, and an estimated budget per person.</p><a href="#compare">Compare the routes</a></div></header>
 <main class="wrap">
-<section class="section" id="compare"><h2>Choose your pace</h2><p class="muted">The Jakarta wedding is on Saturday 24 April 2027. Choose a reef stay, a slower island break or time for both.</p><div id="timing" role="group" aria-label="Wedding timing"><button id="last">Wedding last</button> <button id="first">Wedding first</button></div><p id="timingInfo" aria-live="polite"></p><div id="options" class="grid" aria-label="Trip options"></div></section>
-<section class="section panel"><div class="eyebrow">Revision <span class="rev"></span> · Flight plan</div><h2 id="window"></h2><p id="flights"></p><p>Dates are fixed for comparison. Flights and transfer days are provisional. Check arrival dates, boat cutoffs and separate tickets before booking.</p><a href="#feedback" id="count">Review notes</a><p id="syncStatus" role="status">Notes stay on this device until you enable online saving.</p><button id="connectNotes">Share existing and future notes with the trip planner</button></section>
+<section class="section" id="compare"><h2>Choose your pace</h2><p class="muted">The Jakarta wedding is on Saturday 24 April 2027. Choose a reef stay, a slower island break or time for both.</p><div id="timing" role="group" aria-label="Wedding timing"><button id="last">Wedding last</button> <button id="first">Wedding first</button></div><p id="timingInfo" aria-live="polite"></p><p class="muted">Target 10 vacation days, maximum 12. We count Monday to Friday including travel days, excluding Berlin public holidays. Ascension Day (6 May 2027) saves one day on the wedding-first trips.</p><div id="options" class="grid" aria-label="Trip options"></div></section>
+<section class="section panel"><div class="eyebrow">Revision <span class="rev"></span> · Flight plan</div><h2 id="window"></h2><details><summary id="leaveCount"></summary><p id="leaveDates"></p></details><p id="flights"></p><p>Dates are fixed for comparison. Flights and transfer days are provisional. Check arrival dates, boat cutoffs and separate tickets before booking.</p><a href="#feedback" id="count">Review notes</a><p id="syncStatus" role="status">Notes stay on this device until you enable online saving.</p><button id="connectNotes">Share existing and future notes with the trip planner</button></section>
 <section class="section panel" id="packing"><div id="packTitle" class="eyebrow"></div><details><summary id="packCount">Packing list</summary><p class="muted" id="packInfo"></p><div id="packGrid"></div><div id="packNote"></div></details></section>
 <section class="layout section" aria-label="Itinerary and map">
 <div><h2 id="it-title">Day by day</h2><p id="route-summary" class="muted"></p><div id="days"></div></div>
@@ -74,16 +74,16 @@ stop('Ubud',155,'Back to inland Bali','port','Return by boat and meet a driver f
 stop('Ubud',155,'A day in the village','ubud','Keep this day flexible for a delayed boat, a yoga class or a ceramics studio visit.',55)];
 const home=airport=>[stop('In flight',0,'Fly home from '+airport,airport.toLowerCase(),'Choose a through ticket to Berlin arriving the following day. Allow extra road time to the airport.'),stop('',0,'Land in Berlin','berlin','Confirm the arrival date on your ticket.')];
 const originals=[
-['Reefs & rice fields','Our pick','Five nights on Kri, then four in Ubud. The best fit for limestone islands, snorkelling and inland Bali.',[...reef,bali('Sorong'),...valley],'DPS',960,300],
+['Reefs & rice fields','Our pick','Five nights on Kri, then three in Ubud. The best fit for limestone islands, snorkelling and inland Bali.',[...reef,bali('Sorong'),...valley.slice(0,2)],'DPS',960,300],
 ['Ubud & Gili Air','Fewest flights','Four nights on a car-free island between two stays in the hills. More beach time and shorter transfers.',[bali('Jakarta'),...valley,...gili],'DPS',240,270],
-['Kri, Bali & Gili Air','Longest stay','Kri, inland Bali and Gili Air. Finish with a night in Jakarta before the international flight.',[...reef,bali('Sorong'),...valley,...gili,stop('Jakarta',105,'Bali to Jakarta','dps','Fly to CGK a day early and sleep near the airport.')],'CGK',1160,360]
+['Kri, Bali & Gili Air','Uses buffer','Four nights on Kri, two in Ubud, two on Gili Air and two back in Ubud. Fly to Jakarta for the last night.',[...reef.filter(d=>d!==reef[4]),bali('Sorong'),valley[0],gili[0],gili[1],gili[4],gili[5],stop('Jakarta',105,'Bali to Jakarta','dps','Fly to CGK a day early and sleep near the airport.')],'CGK',1160,360]
 ].map(([name,tag,summary,days,airport,domestic,transfer])=>({name,tag,summary,airport,flight:1800+domestic,transfer,food:65,it:[...start,...days,...home(airport)]}));
 const back=stop('Central Jakarta',105,'Bali to Jakarta','dps','Take a private car from Ubud to DPS, fly to CGK and take an official airport taxi to Menteng.');
 const buffer=stop('Central Jakarta',105,'A free day before the wedding','menteng','Walk to a local café and confirm tomorrow’s venue. This day also covers a delayed domestic flight.');
 const later=originals.map((o,i)=>{
- const days=o.it.slice(3,i===2?-3:-2);
+ const days=o.it.slice(3,i===2?-3:-2).filter(d=>![reef[4],reef[5],valley[1],valley[2],gili[3]].includes(d));
  const it=[depart,arrive,...days,back,buffer,jakarta,...home('CGK')];
- return {...o,it,airport:'CGK',flight:o.flight+(i===2?0:240),transfer:o.transfer+50,summary:i===2?'Five nights on Kri, inland Bali and four nights on Gili Air before returning to Jakarta.':o.summary};
+ return {...o,it,airport:'CGK',flight:o.flight+(i===2?0:240),transfer:o.transfer+50,summary:['Three nights on Kri for snorkelling and Piaynemo, then two in Ubud. Limited flexibility if boats are delayed.','Three nights on Gili Air between two stays of two nights each in Ubud.','Three nights on Kri, two in Ubud, two on Gili Air and two back in Ubud. Uses both buffer days.'][i]};
 });
 let routes=later;
 function switchTiming(last){routes=last?later:originals;render()}
@@ -247,7 +247,7 @@ function packing(r,last){
  ];
  if(selected!==1)groups.push(['Kri · Raja Ampat',['Headlamp for unlit paths','Power bank in hand luggage','Cash for host boats and local fees','Visitor permit confirmation','Small daypack for Piaynemo stairs']]);
  if(selected!==0)groups.push(['Gili Air',['Soft bag you can carry from the pier','Bike light for evening rides','Waterproof pouch for the fast boat']]);
- if(selected===2)groups.push(['Three weeks away',['Laundry sheets for two washes','Spare charging cable and extra toiletries']]);
+ if(selected===2)groups.push(['Extra island transfers',['Laundry sheets for two washes','Spare charging cable and extra toiletries']]);
  el('packTitle').textContent=r.it.length+' days · '+titles[selected];
  el('packInfo').textContent='Tick items as you pack. Progress stays in this browser for this route and wedding timing.';
  const grid=el('packGrid');grid.replaceChildren();
@@ -262,6 +262,14 @@ function packing(r,last){
  }grid.append(section)}
  progress();el('packNote').replaceChildren(note('Packing list'));
 }
+function leave(o){
+ const days=o.it.map((_,i)=>new Date(stamp(i,o))).filter(d=>![0,6].includes(d.getUTCDay())&&!['2027-05-01','2027-05-06'].includes(d.toISOString().slice(0,10)));
+ return days;
+}
+function leaveLabel(o){
+ const n=leave(o).length;
+ return n+' vacation days · '+(12-n)+' buffer '+(n===11?'day':'days')+' left';
+}
 function render(){
  const r=routes[selected],it=r.it,budget=cost(r,it,0);
  const last=routes===later;
@@ -271,10 +279,12 @@ function render(){
  el('options').replaceChildren(...routes.map((o,i)=>{
  const b=node('button',undefined,'option');
  b.setAttribute('aria-pressed',String(i===selected));
- b.append(node('span',o.tag,'eyebrow'),node('strong',headline(i,last)),node('span',o.summary),node('span',cost(o,o.it,0).range+' per person','price'),node('strong',o.it.length+' days · '+o.airport+' → BER'),node('small',date.format(stamp(0,o))+' – '+date.format(stamp(o.it.length-1,o))));
+ b.append(node('span',o.tag,'eyebrow'),node('strong',headline(i,last)),node('span',o.summary),node('span',cost(o,o.it,0).range+' per person','price'),node('strong',leaveLabel(o)),node('strong',o.it.length+' days · '+o.airport+' → BER'),node('small',date.format(stamp(0,o))+' – '+date.format(stamp(o.it.length-1,o))));
  b.onclick=()=>{selected=i;render();el('options').children[i].focus()};return b;
  }));
  el('window').textContent=date.format(stamp(0))+' – '+date.format(stamp(it.length-1))+' 2027';
+ el('leaveCount').textContent=leaveLabel(r);
+ el('leaveDates').textContent='Request leave for '+leave(r).map(d=>date.format(d)).join(', ')+'.';
  el('flights').replaceChildren();
  function leg(a,b,i){
  const link=node('a',date.format(stamp(i))+' · '+a+' → '+b+' ↗');
