@@ -384,9 +384,17 @@ function photoSet(d){
  return ['berlin'];
 }
 function gallery(d){
- const slides=photoSet(d),box=node('figure',undefined,'gallery'),frame=node('div',undefined,'frame'),img=node('img'),caption=node('figcaption'),credit=node('a'),counter=node('span');
+ const slides=photoSet(d);
+ if(d.base===island)slides.push(...['portLBJ','pink','padar'].filter(k=>!slides.includes(k)));
+ if(d.base==='Kri Island')slides.push(...['kri','pian'].filter(k=>!slides.includes(k)));
+ const box=node('figure',undefined,'gallery'),frame=node('div',undefined,'frame'),img=node('img'),caption=node('figcaption'),credit=node('a'),counter=node('span');
  img.loading='lazy';img.referrerPolicy='no-referrer';credit.target='_blank';credit.rel='noopener';
  caption.setAttribute('aria-live','polite');caption.append(credit,counter);frame.append(img);box.append(frame,caption);
+ if(d.base===island||d.base==='Kri Island'){
+  const source=node('a',d.base===island?'Le Pirate Island · full resort gallery ↗':'Kri Eco Resort · rooms and photos ↗');
+  source.href=d.base===island?'https://lepirate.com/island/':'https://papua-diving.com/kri-eco-resort-accommodation/';
+  source.target='_blank';source.rel='noopener';source.style.fontSize='.85rem';box.append(source)
+ }
  let index=0;
  function show(delta){
   index=(index+delta+slides.length)%slides.length;
