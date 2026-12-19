@@ -20,6 +20,7 @@ body{background:#f9f8f3}header{position:relative;background:linear-gradient(95de
 .day{padding:30px 0}.day h3{font:500 clamp(1.8rem,3vw,2.5rem)/1.1 Georgia;letter-spacing:-.035em;margin:8px 0}.eyebrow{font-size:.75rem}.day .eyebrow{color:#94532d}.gallery figcaption{font-size:.76rem}.gallery{margin:14px 0 18px}.beat{position:relative;padding:0 0 15px 20px;border-left:1px solid #bccabd;margin-left:5px}.beat:before{content:'';position:absolute;left:-5px;top:8px;background:#28634e;width:9px;height:9px;border-radius:50%}.beat p{margin:2px 0 0}.beat strong{color:#285a48;font-size:.9rem}.daynote{background:none;border:none;padding:4px 0;font-size:.87rem}.logistics{padding:12px 14px;font-size:.92rem;margin:6px 0}.travel{font-size:.86rem;margin:12px 0 18px;border-radius:8px;font-weight:400}.layout{gap:32px}.day img{object-position:center 51%}#it-title{scroll-margin:18px;outline:none}#timingInfo{margin-top:12px}
 @media(max-width:640px){header{padding:60px 0 72px}header p{font-size:1rem}.option{padding:15px}.option img{margin:-15px -15px 13px;width:calc(100% + 30px);height:143px}.beat p{font-size:.95rem}.grid{gap:20px}.day h3{font-size:1.95rem}.frame{aspect-ratio:1.6}}
 .tools{position:relative;display:flex;align-items:center;gap:12px;font-size:.86rem;padding:10px 0;background:var(--paper);border-bottom:1px solid var(--line)}#dayPick{width:0;flex:1;min-width:0;text-overflow:ellipsis;font-size:16px}.day{scroll-margin-top:65px}.option{scroll-margin:20px}.daynote summary{font-weight:500}#it-title:focus{outline:none}.tools a{font-weight:600}
+.legnav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.legnav a{background:white;border:1px solid var(--line);padding:7px 12px;border-radius:22px;font-size:.86rem;text-decoration:none}.legnav a:hover{background:#e5efdf}.area{background:#eaf0e6;border-radius:16px;padding:clamp(18px,3vw,28px);margin:24px 0 0;scroll-margin-top:14px}.area .eyebrow{color:#365c4a}.area h3{font:normal 1.9rem/1.13 Georgia,serif;letter-spacing:-.03em;margin:10px 0}.area p{margin:0;line-height:1.6}.area.transit{background:#f4eadd}.area.transit .eyebrow{color:#784627}
 </style>
 </head>
 <body>
@@ -30,7 +31,7 @@ body{background:#f9f8f3}header{position:relative;background:linear-gradient(95de
 <section id="flightpanel" class="section panel"><div class="eyebrow">Revision <span class="rev"></span> · Flight plan</div><h2 id="window"></h2><details><summary id="leaveCount"></summary><p id="leaveDates"></p></details><p id="flights"></p><p id="ticket"></p><p>Dates are fixed for comparison. Check that the search shows two adults and the intended airports. Flights and transfer days are provisional. Check arrival dates, boat cutoffs and separate tickets before booking.</p><a href="#feedback" id="count">Review notes</a><p id="syncStatus" role="status">Notes stay on this device until you enable online saving.</p><button id="connectNotes">Share existing and future notes with the trip planner</button><button id="retrySync" hidden>Retry saving notes</button></section>
 <section class="section panel" id="packing"><div id="packTitle" class="eyebrow"></div><details><summary id="packCount">Packing list</summary><p class="muted" id="packInfo"></p><div id="packGrid"></div><div id="packNote"></div></details></section>
 <section class="layout section" aria-label="Itinerary and map">
-<div><h2 id="it-title" tabindex="-1">Day by day</h2><p id="route-summary" class="muted"></p><div class="tools"><select id="dayPick" aria-label="Jump to day"></select><a href="#flightpanel">Flights</a><a href="#packing">Packing</a><a href="#compare">Routes</a></div><div id="days"></div></div>
+<div><h2 id="it-title" tabindex="-1">Day by day</h2><p id="route-summary" class="muted"></p><div class="tools"><select id="dayPick" aria-label="Jump to day"></select><a href="#flightpanel">Flights</a><a href="#packing">Packing</a><a href="#compare">Routes</a></div><nav class="legnav" id="legnav" aria-label="Jump to a stay"></nav><div id="days"></div></div>
 <aside class="map-panel panel" id="map-panel" tabindex="-1"><h3>Activity map</h3><div id="map" aria-label="Interactive itinerary map"></div><p id="pin" aria-live="polite">Select an activity to locate it.</p><a id="open-map" hidden target="_blank" rel="noopener noreferrer">Open location in Google Maps</a><p class="muted">Swipe the daily photos or use the arrows. Resort captions identify the property shown. Other photos illustrate the area or activity. Tap for credits and licensing. Hotel and dinner options are shortlists. Boat times are estimates. Pins are approximate meeting areas. Confirm the exact pickup or trailhead with your operator.</p></aside>
 </section>
 <section class="section panel"><h2>Estimated trip cost</h2><p class="muted">EUR per person, assuming two people share rooms and other joint costs. Includes international and domestic flights, accommodation, activities, meals, transfers and a 12% buffer. The option cards show a ±15% planning range.</p><ul class="budget" id="budget"></ul></section>
@@ -439,6 +440,31 @@ function gallery(d,slides){
 const covers=['pian','air','kri','bay'];
 const names=['Kri · Raja Ampat','Gili Air · Car-free island','Gili Air & Kri','Komodo Private Island'];
 const crossings=['2 h ferry + 30–60 min by boat each way','10–20 min by speedboat each way','Short Gili rides plus the 2 h Raja Ampat ferry','About 1 h by boat each way'];
+function describeStay(base,after,again){
+ switch(base){
+ case 'Ubud':return ['Ubud, Bali','Inland Bali','In the foothills of central Bali, cafés and craft shops cluster around the palace. A short drive north, the streets give way to river valleys and rice terraces. Stay here for early walks through the paddies, market cooking and afternoons by a forest pool.'];
+ case island:return ['Le Pirate Island','Komodo region','An hour by boat from Labuan Bajo, this small private island has beach huts, a shared restaurant and a reef you can explore from shore. You can spend the entire stay barefoot. The dramatic ridges of Padar and the pink sand of Komodo are a separate, optional day trip.'];
+ case 'Kri Island':return ['Kri Island, Raja Ampat','Reef stay','Kri sits in the Dampier Strait, where currents bring schools of fish close to the jetties. Life here revolves around the tides, shared meals and snorkelling with a local guide. The famous limestone islands at Piaynemo require a longer boat trip, so keep that day flexible.'];
+ case 'Gili Air':return ['Gili Air','Car-free island','On this small island off northwest Lombok, sandy lanes connect beach cafés and family-run warungs. Walk or cycle to the east shore for morning snorkelling and look west towards Bali at sunset. Coming via Lombok keeps the boat ride to about 10–20 minutes.'];
+ case 'Lombok':return ['Praya, Lombok','Overnight stop','Lombok stretches from the slopes of Mount Rinjani to the beaches of the south coast. This leg takes you from Bangsal harbour to the airport area near Praya. Sleeping here keeps the boat crossing separate from tomorrow’s flight to '+(after==='Makassar'?'Makassar.':'Jakarta.')];
+ case 'Makassar':return ['Makassar, Sulawesi','Overnight stop','This historic port on the Makassar Strait is known for its waterfront and coto Makassar, a rich beef soup. The early Sorong flight makes this a short airport stay. Try a bowl nearby if time allows.'];
+ case town:return ['Labuan Bajo, Flores','Harbour stop',again?'Back on Flores, take in the harbour from the waterfront as the day boats come home. Staying ashore tonight lets you catch the scheduled island shuttle without racing to the airport for the Bali flight.':'Fishing boats and wooden sailing vessels fill the harbour at the western tip of Flores. This is the departure point for the Komodo islands. A night by the waterfront gives you time for dinner and an easy start for the morning shuttle.'];
+ case 'Sorong':return ['Sorong, Southwest Papua','Overnight stop',after==='Kri Island'?'Sorong is the mainland port for Raja Ampat. The airport and ferry terminal are in the same city, but onward boats run on their own schedules. Staying overnight gives you a full day to reach Kri via Waisai.':'The ferry from Waisai brings you back to this busy mainland port. Look for grilled fish at a local seafood restaurant. An overnight stay separates the island crossing from the next flight.'];
+ case 'Central Jakarta':return ['Jakarta, Java',again?'Overnight stop':'Wedding stay',again?'Back in Jakarta for one evening, choose a hotel near the airport or return to Menteng for a final Indonesian dinner. This overnight leaves a buffer between the Lombok flight and the journey home.':'Menteng is a leafy pocket of central Jakarta, with old villas, shaded parks and restaurants serving dishes from across Indonesia. It’s a comfortable base for the wedding, with time for dinner together. Check the venue before settling on a hotel, as traffic can make even short trips slow.'];
+ }
+}
+function areaIntro(it,i,number){
+ const base=it[i].base;
+ if(!stays[base]||it[i-1]?.base===base)return;
+ let end=i+1;while(it[end]?.base===base)end++;
+ const nights=end-i,again=it.slice(0,i).some(d=>d.base===base);
+ const [name,kind,description]=describeStay(base,it[end]?.base,again);
+ const box=node('section',undefined,'area'+(kind.endsWith('stop')?' transit':''));
+ box.id='leg-'+number;
+ box.append(node('div','Leg '+number+' · '+kind+' · '+nights+(nights===1?' night':' nights'),'eyebrow'),node('h3',name),node('p',description));
+ const link=node('a',name.split(',')[0]+' · '+nights+'n');link.href='#'+box.id;el('legnav').append(link);
+ return box
+}
 function render(){
  const r=routes[selected],it=r.it,budget=cost(r,it,0);
  const last=routes===later;
@@ -479,7 +505,9 @@ function render(){
  const jump=el('dayPick');
  jump.replaceChildren(new Option('Jump to a day…',''),...it.map((d,i)=>new Option(date.format(stamp(i))+' · '+story(d,i,it).title,'day-'+(i+1))));
  jump.onchange=()=>{if(jump.value)el(jump.value).scrollIntoView()};
- el('days').replaceChildren(...it.map((d,i)=>{
+ el('legnav').replaceChildren();
+ let legNumber=1;
+ el('days').replaceChildren(...it.flatMap((d,i)=>{
   const article=node('article',undefined,'day');
 
   const plan=story(d,i,it);
@@ -509,7 +537,8 @@ function render(){
   for(const a of d.activities){
    const n=note(date.format(stamp(i))+" / "+a.title);n.classList.add('daynote');if(d.activities.length>1)n.querySelector('summary').append(' · '+a.title);article.append(n)
   }
-  return article;
+  const intro=areaIntro(it,i,legNumber);if(intro)legNumber++;
+  return intro?[intro,article]:[article];
  }));
  el('budget').replaceChildren(...[...budget.rows,['Planning total per person',budget.total]].map(([label,amount])=>{
   const li=node('li');li.append(node('span',label),node('span',fmt(amount/2)));return li;
