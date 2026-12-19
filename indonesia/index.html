@@ -14,6 +14,7 @@
 textarea{width:100%;font:inherit;border:1px solid #79988b;border-radius:10px;padding:10px}summary{cursor:pointer;color:#285d50;font-weight:bold}details{margin:.5rem 0}.activity>*{min-width:0}#review{white-space:pre-wrap;overflow-wrap:anywhere}#feedback{scroll-margin:20px}#flights a{display:inline-block;margin:4px 14px 4px 0}
 #timing{display:flex;gap:8px}#timing button{flex:1;background:white;color:#204d40;border:1px solid #204d40}#timing [aria-pressed=true]{background:#204d40;color:white}.travel{padding:10px 12px;background:#edf4e5;border-radius:10px;font-weight:600;font-size:.92rem}#packing label{display:flex;align-items:center;gap:12px;padding:10px 0;font-weight:400;border-bottom:1px solid var(--line);cursor:pointer}#packing input{width:21px;height:21px;padding:0;flex:none;accent-color:#204d40}#packing input:checked+span{text-decoration:line-through;color:#52665e}#packing summary{font-size:1.15rem;padding:8px 0}#packGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 28px}#packing h3{margin:20px 0 4px}.option strong,#it-title{overflow-wrap:anywhere}
 .shot{display:block;float:left;width:100px;margin:3px 12px 6px 0;font-size:12px;line-height:1.3}.shot img{width:100%;height:74px;border-radius:9px;object-fit:cover;display:block;margin-bottom:4px}.activity details{clear:both}.stay{margin:8px 0 16px;font-size:.94rem}.stay a{display:inline-block;padding:3px 0}.option strong,#it-title{line-height:1.25} 
+.layout>div{min-width:0}.gallery{margin:12px 0}.frame{position:relative;border-radius:15px;overflow:hidden;background:#e4ede4;aspect-ratio:1.95;touch-action:pan-y pinch-zoom}.frame img{width:100%;height:100%;display:block;object-fit:cover}.frame button{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;padding:0;background:#102b26c9;color:white;font:26px/1 system-ui;border:1px solid #fff6}.frame button:first-of-type{left:9px}.frame button:last-of-type{right:9px}.gallery figcaption{display:flex;align-items:start;justify-content:space-between;font-size:.83rem;gap:10px;margin-top:7px}.gallery figcaption span{white-space:nowrap;font-variant-numeric:tabular-nums}.gallery a{color:var(--green);text-underline-offset:3px}@media(max-width:600px){.frame{aspect-ratio:1.55}}
 </style>
 </head>
 <body>
@@ -25,7 +26,7 @@ textarea{width:100%;font:inherit;border:1px solid #79988b;border-radius:10px;pad
 <section class="section panel" id="packing"><div id="packTitle" class="eyebrow"></div><details><summary id="packCount">Packing list</summary><p class="muted" id="packInfo"></p><div id="packGrid"></div><div id="packNote"></div></details></section>
 <section class="layout section" aria-label="Itinerary and map">
 <div><h2 id="it-title">Day by day</h2><p id="route-summary" class="muted"></p><div id="days"></div></div>
-<aside class="map-panel panel" id="map-panel" tabindex="-1"><h3>Activity map</h3><div id="map" aria-label="Interactive itinerary map"></div><p id="pin" aria-live="polite">Select an activity to locate it.</p><a id="open-map" hidden target="_blank" rel="noopener noreferrer">Open location in Google Maps</a><p class="muted">Photos illustrate the region or activity. Tap for credits and licensing. Hotel and dinner options are shortlists. Boat times are estimates. Pins are approximate meeting areas. Confirm the exact pickup or trailhead with your operator.</p></aside>
+<aside class="map-panel panel" id="map-panel" tabindex="-1"><h3>Activity map</h3><div id="map" aria-label="Interactive itinerary map"></div><p id="pin" aria-live="polite">Select an activity to locate it.</p><a id="open-map" hidden target="_blank" rel="noopener noreferrer">Open location in Google Maps</a><p class="muted">Swipe the daily photos or use the arrows. Resort captions identify the property shown. Other photos illustrate the area or activity. Tap for credits and licensing. Hotel and dinner options are shortlists. Boat times are estimates. Pins are approximate meeting areas. Confirm the exact pickup or trailhead with your operator.</p></aside>
 </section>
 <section class="section panel"><h2>Estimated trip cost</h2><p class="muted">EUR per person, assuming two people share rooms and other joint costs. Includes international and domestic flights, accommodation, activities, meals, transfers and a 12% buffer. The option cards show a ±15% planning range.</p><ul class="budget" id="budget"></ul></section>
 <section class="section panel" id="feedback"><h2>Review notes · <span class="rev"></span></h2>
@@ -357,6 +358,63 @@ const pictures={
  wai:['0/00/Pelabuhan_Waisai%2C_Raja_Ampat%2C_Papua_Barat.JPG','Waisai harbour'],
  upg:['a/ae/Makassar%2C_March_2019_%28cropped%29.jpg','Makassar']
 };
+const resortImages={"0":["https://lepirate.com/wp-content/uploads/2023/05/DJI_0315-1-copy2-768x432.jpg","Beachfront huts"],"1":["https://lepirate.com/wp-content/uploads/2024/06/Island-2b-768x432.jpg","The island from above"],"2":["https://lepirate.com/wp-content/uploads/2024/06/Island-2c-768x432.jpg","Along the shore"],"3":["https://lepirate.com/wp-content/uploads/2024/06/Island-3-768x512.jpg","Palm-shaded dining"],"7":["https://lepirate.com/wp-content/uploads/2024/06/Island-11-768x512.jpg","Beach hammock"],"10":["https://lepirate.com/wp-content/uploads/2024/06/Island-16-768x512.jpg","The island bar"],"11":["https://lepirate.com/wp-content/uploads/2024/06/Island-19-768x512.jpg","Dinner at the resort"],"12":["https://papua-diving.com/wp-content/uploads/2023/08/Kri-Aerial-1-768x431.webp","Lagoon and bungalows"],"13":["https://papua-diving.com/wp-content/uploads/2026/05/Kri-Bungalows_AE-Lotak-768x512.webp","Overwater cabins"],"14":["https://papua-diving.com/wp-content/uploads/2023/06/4.-AELotak-Superior-room-1-768x512.webp","Bungalow exterior"],"15":["https://papua-diving.com/wp-content/uploads/2026/09/KriResto-8386-768x512.webp","Waterfront dining"],"16":["https://papua-diving.com/wp-content/uploads/2023/08/Kayaking-Kri-Eco-Resort-1-768x773.webp","Kayaking"],"17":["https://papua-diving.com/wp-content/uploads/2023/09/Kri-Eco-Resort-768x392.webp","Sunset on the water"],"18":["https://papua-diving.com/wp-content/uploads/2023/06/LMV9777-768x513.webp","The jetty"],"19":["https://papua-diving.com/wp-content/uploads/2023/06/1.-Superior-exterior-768x510.webp","Superior bungalow"],"20":["https://papua-diving.com/wp-content/uploads/2023/06/KriSuperior-7190-768x512.webp","Inside a superior bungalow"]};
+function photoSet(d){
+ if(d.base===island){
+  if(d===islandDays[1])return ['padar','pink',10,11];
+  if(d===islandDays[0])return [2,7,3,1];
+  if(d===islandDays[2])return [7,3,10,11,0];
+  return [1,0,2,3,7];
+ }
+ if(d.base==='Kri Island'){
+  if(d===reef[3])return ['pian',17,15];
+  if(d===reef[2])return [18,12,16,20];
+  if(d===reef[4])return [13,19,15];
+  if(d===reef[5])return [16,14,20,17];
+  return [12,18,19,20,15];
+ }
+ if(d.base==='Ubud')return d===valley[0]?['rice','ubud']:d===valley[1]?['dinner','bali']:d===valley[2]?['ubud','rice']:['bali','rice','ubud'];
+ if(d.base==='Gili Air')return d===gili[2]?['sunset','air']:d===gili[1]?['swim','air']:['air','sunset'];
+ if(d.base==='Central Jakarta')return d===buffer?['dinner','jakarta']:['jakarta','dinner'];
+ if(d.base===town)return d===fromIsland?[0,'lbj']:['lbj','portLBJ'];
+ if(d.base==='Sorong')return d===reef[6]?['wai','soq']:['soq','wai'];
+ if(d.base==='Lombok')return ['bangsal','air'];
+ if(d.base==='Makassar')return ['upg','soq'];
+ if(d.leg)return ['berlin',({CGK:'jakarta',DPS:'bali',SOQ:'soq'})[d.leg[1]==='BER'?d.leg[0]:d.leg[1]]||'lbj'];
+ return ['berlin'];
+}
+function gallery(d){
+ const slides=photoSet(d),box=node('figure',undefined,'gallery'),frame=node('div',undefined,'frame'),img=node('img'),caption=node('figcaption'),credit=node('a'),counter=node('span');
+ img.loading='lazy';img.referrerPolicy='no-referrer';credit.target='_blank';credit.rel='noopener';
+ caption.setAttribute('aria-live','polite');caption.append(credit,counter);frame.append(img);box.append(frame,caption);
+ let index=0;
+ function show(delta){
+  index=(index+delta+slides.length)%slides.length;
+  const id=slides[index];
+  let url,label;
+  if(typeof id==='number'){
+   const [src,title]=resortImages[id];url=src;
+   label=(id<12?'Le Pirate Island':'Kri Eco Resort')+' · '+title;
+   credit.href=id<12?'https://lepirate.com/island/':'https://papua-diving.com/kri-eco-resort'+(id>=17?'-accommodation':'')+'/';
+  }else{
+   const [path,title]=pictures[id],name=path.split('/').pop();
+   label=title+' · Wikimedia Commons';url='https://upload.wikimedia.org/wikipedia/commons/thumb/'+path+'/960px-'+name;
+   credit.href='https://commons.wikimedia.org/wiki/File:'+name;
+  }
+  img.alt=label;credit.textContent=label+' ↗';counter.textContent=(index+1)+' / '+slides.length;
+  img.onerror=()=>{if(url.includes('/960px-')){url=url.replace('/960px-','/500px-');img.src=url;return}
+   slides.splice(index,1);if(slides.length)show(0);else box.hidden=true};
+  img.src=url;
+  frame.querySelectorAll('button').forEach(b=>b.hidden=slides.length<2);
+ }
+ for(const step of [-1,1]){
+  const btn=node('button',step<0?'‹':'›');btn.type='button';btn.setAttribute('aria-label',(step<0?'Previous':'Next')+' photo · '+d.title);btn.onclick=()=>show(step);frame.append(btn)
+ }
+ let startX,startY;
+ frame.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true});
+ frame.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-startY))show(dx<0?1:-1)},{passive:true});
+ show(0);return box;
+}
 function shot(a){
  const k=/dinner|cook/i.test(a.title)?'dinner':/reef|swim|Yenbuba/i.test(a.title)?'swim':/car-free/i.test(a.title)?'sunset':({cgk:'jakarta',menteng:'jakarta',dps:'bali',water:'bali',port:'air',lop:'bangsal',yen:'swim'})[a.place]||a.place;
  const [path,label]=pictures[k],name=path.split('/').pop(),link=node('a',undefined,'shot'),img=node('img');
@@ -402,7 +460,7 @@ function render(){
  el('days').replaceChildren(...it.map((d,i)=>{
   const article=node('article',undefined,'day');
   article.append(node('div',date.format(stamp(i)),'eyebrow'),node('h3',d.title),node('p',d.base?('Overnight · '+d.base):'Return day','muted'));
-  article.append(node('p',transport(d),'travel'));
+  article.append(gallery(d),node('p',transport(d),'travel'));
   if(stays[d.base])article.append(stayPanel(d.base));
   for(const a of d.activities) {
    const row=node('div',undefined,'activity'), copy=node('div'), label=node('strong',a.time+' · '+a.title), b=node('button','Map');
