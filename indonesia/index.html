@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Indonesia · Four ways to go</title>
-<meta name="description" content="Compare four itineraries through Bali, Komodo, Gili Air, Raja Ampat and Jakarta.">
+<title>Indonesia · Five ways to go</title>
+<meta name="description" content="Compare five itineraries through Bali, Komodo, Gili Air, Raja Ampat and Jakarta.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -36,9 +36,9 @@ body{background:#f9f8f3}header{position:relative;background:linear-gradient(95de
 </head>
 <body>
 <a class="skip" href="#compare">Skip to itineraries</a>
-<header><div class="wrap"><div class="eyebrow">Indonesia &nbsp; / &nbsp; April 2027</div><h1>From rice fields<br>to coral reefs.</h1><p>A wedding in Jakarta, mornings in Ubud and four ways to explore the islands.</p><a href="#compare">Explore the routes ↓</a><a class="credit" href="https://commons.wikimedia.org/wiki/File:Pulau_Padar_1.jpg" target="_blank" rel="noopener">Padar Island ↗</a></div></header>
+<header><div class="wrap"><div class="eyebrow">Indonesia &nbsp; / &nbsp; April 2027</div><h1>From rice fields<br>to coral reefs.</h1><p>A wedding in Jakarta, mornings in Ubud and five ways to explore Indonesia.</p><a href="#compare">Explore the routes ↓</a><a class="credit" href="https://commons.wikimedia.org/wiki/File:Pulau_Padar_1.jpg" target="_blank" rel="noopener">Padar Island ↗</a></div></header>
 <main class="wrap">
-<section class="section" id="compare"><h2>Choose your island stay</h2><p class="muted">The Jakarta wedding is on Saturday 24 April 2027. Our pick pairs the rice terraces of Ubud with four nights on a private island near Komodo.</p><div id="timing" role="group" aria-label="Wedding timing"><button id="last">Wedding last</button> <button id="first">Wedding first</button></div><p id="timingInfo" aria-live="polite"></p><p class="muted">Target 10 vacation days, maximum 12. We count Monday to Friday including travel days, excluding Berlin public holidays. Ascension Day (6 May 2027) saves one day on the wedding-first trips.</p><a class="jump" href="#it-title">Skip to the selected itinerary ↓</a><div class="planning-status" aria-label="Planning status"><span><strong>Fixed</strong> · Wedding in Jakarta, 24 April 2027</span><span class="provisional"><strong>To confirm</strong> · Flights and stays</span></div>
+<section class="section" id="compare"><h2>Choose your route</h2><p class="muted">The Jakarta wedding is on Saturday 24 April 2027. Our preferred route pairs Ubud with four nights on the Bali coast in Sanur. All transfers are by road or air.</p><div id="timing" role="group" aria-label="Wedding timing"><button id="last">Wedding last</button> <button id="first">Wedding first</button></div><p id="timingInfo" aria-live="polite"></p><p class="muted">Target 10 vacation days, maximum 12. We count Monday to Friday including travel days, excluding Berlin public holidays. Ascension Day (6 May 2027) saves one day on the wedding-first trips.</p><a class="jump" href="#it-title">Skip to the selected itinerary ↓</a><div class="planning-status" aria-label="Planning status"><span><strong>Fixed</strong> · Wedding in Jakarta, 24 April 2027</span><span class="provisional"><strong>To confirm</strong> · Flights and stays</span></div>
 <div class="table-scroll" role="region" aria-label="Scrollable route comparison" tabindex="0"><table class="plan-table"><caption>Compare routes</caption><thead><tr><th scope="col">Route</th><th scope="col">Travel dates</th><th scope="col">Trip length</th><th scope="col">Budget per person</th><th scope="col">Adventure</th><th scope="col">Overnight moves</th></tr></thead><tbody id="route-comparison"></tbody></table></div><div id="options" class="grid" aria-label="Trip options"></div></section>
 <section id="flightpanel" class="section panel"><div class="eyebrow">Revision <span class="rev"></span> · Flight plan</div><h2 id="window"></h2><details><summary id="leaveCount"></summary><p id="leaveDates"></p></details><p id="flights"></p><p id="ticket"></p><p>Dates are fixed for comparison. Check that the search shows two adults and the intended airports. Flights and transfer days are provisional. Check arrival dates, boat cutoffs and separate tickets before booking.</p><a href="#feedback" id="count">Review notes</a><p id="syncStatus" role="status">Notes stay on this device until you enable online saving.</p><button id="connectNotes">Share existing and future notes with the trip planner</button><button id="retrySync" hidden>Retry saving notes</button></section>
 <section class="section panel" id="packing"><div id="packTitle" class="eyebrow"></div><details><summary id="packCount">Packing list</summary><p class="muted" id="packInfo"></p><div id="packGrid"></div><div id="packNote"></div></details></section>
@@ -52,11 +52,11 @@ body{background:#f9f8f3}header{position:relative;background:linear-gradient(95de
 <div id="review"></div><p id="warning" role="status"></p>
 <button id="email">Open email draft</button> <button id="copy">Copy notes</button>
 <p>When your notes say “Saved online”, tell the planner to apply feedback. Email and copy are optional backups. The next revision starts with empty notes.</p></section>
-<section class="section sources"><h2>Before booking</h2><p>Check <a href="https://www.stayrajaampat.com/">Stay Raja Ampat</a> for island stays, ferries and visitor permits. Ask hosts about full board, boat pickup, currents and guide availability. For Gili Air, check <a href="https://www.bluewater-express.com/">fast boat schedules</a> and sea conditions.</p></section></main>
+<section class="section sources"><h2>Before booking</h2><p>Check <a href="https://www.stayrajaampat.com/">Stay Raja Ampat</a> for island stays, ferries and visitor permits. Ask hosts about full board, boat pickup, currents and guide availability. Read the <a href="https://www.indonesia.travel/id/en/destination/bali-nusa-tenggara/bali/pantai-sanur">official Sanur Beach guide</a> for the boat-free route. For Gili Air, check <a href="https://www.bluewater-express.com/">fast boat schedules</a> and sea conditions.</p></section></main>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
 const locations={lbj:[-8.486,119.889,'Komodo airport'],portLBJ:[-8.493,119.876,'Labuan Bajo · island shuttle departure area'],padar:[-8.655,119.58,'Padar viewpoint'],pink:[-8.603,119.519,'Pink Beach, Komodo'],lop:[-8.757,116.276,'Lombok airport'],bangsal:[-8.394,116.099,'Bangsal harbour'],upg:[-5.061,119.554,'Makassar airport'],
-ubud:[-8.506,115.262,'Ubud'],rice:[-8.46,115.225,'Keliki'],water:[-8.504,115.332,'Tibumana waterfall'],port:[-8.532,115.509,'Padang Bai'],air:[-8.36,116.082,'Gili Air'],soq:[-0.894,131.287,'Sorong airport'],wai:[-0.43,130.81,'Waisai harbour'],kri:[-0.56,130.68,'Kri Island'],pian:[-0.564,130.27,'Reef off Piaynemo'],yen:[-0.517,130.64,'Yenbuba'],berlin:[52.3667,13.5033,'Berlin Brandenburg Airport'], cgk:[-6.1256,106.6559,'Soekarno–Hatta International Airport'],
+sanur:[-8.690,115.265,'Sanur beachfront'],museumUbud:[-8.498,115.253,'Neka Art Museum'],campuhan:[-8.504,115.253,'Campuhan Ridge Walk'],ubud:[-8.506,115.262,'Ubud'],rice:[-8.46,115.225,'Keliki'],water:[-8.504,115.332,'Tibumana waterfall'],port:[-8.532,115.509,'Padang Bai'],air:[-8.36,116.082,'Gili Air'],soq:[-0.894,131.287,'Sorong airport'],wai:[-0.43,130.81,'Waisai harbour'],kri:[-0.56,130.68,'Kri Island'],pian:[-0.564,130.27,'Reef off Piaynemo'],yen:[-0.517,130.64,'Yenbuba'],berlin:[52.3667,13.5033,'Berlin Brandenburg Airport'], cgk:[-6.1256,106.6559,'Soekarno–Hatta International Airport'],
  jakarta:[-6.195,106.823,'Central Jakarta'], menteng:[-6.190,106.833,'Menteng'],
 dps:[-8.748,115.167,'Ngurah Rai International Airport'],};
 const activity = (time,title,place,note,cost=0) => ({time,title,place,note,cost});
@@ -102,9 +102,20 @@ const connect=fly(day('Makassar to Kri','Kri Island',150,[activity('Early mornin
 const back=a=>fly(stop('Central Jakarta',105,(a==='SOQ'?'Sorong':'Lombok')+' to Jakarta',a.toLowerCase(),'Take a morning flight to CGK and an official taxi to Menteng.'),a,'CGK');
 const buffer=stop('Central Jakarta',105,'A free day before the wedding','menteng','Walk to a local café and confirm tomorrow’s venue. This day also covers a delayed domestic flight.');
 const fromJkt=fly(reef[0],'CGK','SOQ'),toBali=fly(bali('Sorong'),'SOQ','DPS');
+const inlandDays=[
+ stop('Ubud',155,'Balinese art in Ubud','museumUbud','Visit the Neka Art Museum and leave time for a café or a spa afternoon.',32),
+ stop('Ubud',155,'Campuhan Ridge Walk','campuhan','Start early for the ridge walk and keep the afternoon free.',10)
+];
+const coastDays=[
+ stop('Sanur',135,'Ubud to Sanur by road','sanur','Book a car to your beachfront-area hotel. Walk the promenade after check-in.'),
+ stop('Sanur',135,'Sunrise and the seafront','sanur','Walk or hire bikes along the waterfront. Keep the afternoon for the beach or pool.',24),
+ stop('Sanur',135,'A full beach day','sanur','Swim from shore if local conditions allow, then try a beachside warung.'),
+ stop('Sanur',135,'Slow morning and a coastal dinner','sanur','Leave the day free for a massage, a long lunch or one more waterfront walk.',40)
+];
+const sanurToJakarta=fly(stop('Central Jakarta',105,'Sanur to Jakarta','dps','Take a car to Denpasar airport and fly to Jakarta. Keep the next day free as a buffer.'),'DPS','CGK');
 function route(i,summary,days,airport,domestic,transfer){
  const [first,...rest]=days;
- return {name:['Kri & Ubud','Ubud & Gili Air','Kri, Bali & Gili Air','Ubud + Komodo Private Island'][i],tag:['Reefs & rice fields','Shortest crossing','Uses buffer','★ Recommended'][i],summary,airport,flight:1800+domestic,transfer,food:65,it:[first===depart?fly(depart,'BER','CGK'):first,...rest,fly(home(airport)[0],airport,'BER'),home(airport)[1]]}
+ return {name:['Kri & Ubud','Ubud & Gili Air','Kri, Bali & Gili Air','Ubud + Komodo Private Island','Ubud & Sanur'][i],tag:['Reefs & rice fields','Shortest crossing','Uses buffer','Komodo island stay','★ Preferred · No speedboats'][i],summary,airport,flight:1800+domestic,transfer,food:65,it:[first===depart?fly(depart,'BER','CGK'):first,...rest,fly(home(airport)[0],airport,'BER'),home(airport)[1]]}
 }
 const island='Le Pirate Island',town='Labuan Bajo';
 const islandDays=[
@@ -124,19 +135,24 @@ const originals=[
  route(0,'Five nights on Kri and three in Ubud. The longest reef stay, with time to move the boat trip if the sea is rough.',[...start,fromJkt,...reef.slice(1),toBali,...valley.slice(0,2)],'DPS',960,300),
  route(1,'Four nights each in Ubud and on Gili Air. Fly via Lombok, then cycle the coast and snorkel the east reef.',[...start,fly(bali('Jakarta'),'CGK','DPS'),...valley,...gili.slice(0,4),lombok,back('LOP')],'CGK',460,360),
  route(2,'Four nights on Kri, three in Ubud and two on Gili Air. Finish via Lombok with a night in Jakarta.',[...start,fromJkt,...reef.slice(1,5),reef[6],toBali,...valley.slice(0,2),...gili.slice(0,2),lombok,back('LOP')],'CGK',1220,390),
- route(3,'Four nights on Le Pirate Island and four in Ubud. A night in Labuan Bajo on each side lets you use the scheduled boats.',[...start,intoTown,checkIn,...islandDays,fromIsland,onward,...valley],'DPS',520,270)
+ route(3,'Four nights on Le Pirate Island and four in Ubud. A night in Labuan Bajo on each side lets you use the scheduled boats.',[...start,intoTown,checkIn,...islandDays,fromIsland,onward,...valley],'DPS',520,270),
+ route(4,'Six nights in Ubud and four in Sanur. Rice fields, Balinese cooking and the beach by road.',[...start,fly(bali('Jakarta'),'CGK','DPS'),...valley,...inlandDays,...coastDays],'DPS',180,260)
 ];
 const later=[
  route(0,'Three nights each in Ubud and on Kri. Sleep in Sorong on both sides of the island stay to separate boats and flights.',[outbound,landing,...valley.slice(0,2),toSorong,...reef.slice(1,4),reef[6],back('SOQ'),buffer,jakarta],'CGK',940,340),
  route(1,'Four nights in Ubud and three on Gili Air. Fly via Lombok for shore snorkelling, bike rides and sunset cafés.',[outbound,landing,...valley,...gili.slice(0,3),lombok,back('LOP'),buffer,jakarta],'CGK',260,320),
  route(2,'Three nights each in Ubud, on Gili Air and on Kri. Check the overnight connection in Makassar before booking.',[outbound,landing,...valley.slice(0,2),...gili.slice(0,3),lombok,makassar,connect,reef[2],reef[3],reef[6],back('SOQ'),buffer,jakarta],'CGK',1300,430),
- route(3,'Four nights in Ubud and four on Le Pirate Island. Snorkel from shore and climb Padar on a day trip. Confirm both paid boat transfers before booking.',[outbound,landing,...valley,arrivalLBJ,...islandDays,returnCGK,buffer,jakarta],'CGK',520,290)
+ route(3,'Four nights in Ubud and four on Le Pirate Island. Snorkel from shore and climb Padar on a day trip. Confirm both paid boat transfers before booking.',[outbound,landing,...valley,arrivalLBJ,...islandDays,returnCGK,buffer,jakarta],'CGK',520,290),
+ route(4,'Four nights in Ubud and four in Sanur before the wedding. Walk the rice fields, then stay on Bali’s mainland coast.',[outbound,landing,...valley,...coastDays,sanurToJakarta,buffer,jakarta],'CGK',180,260)
 ];
 let routes=later;
 function switchTiming(last){routes=last?later:originals;render()}
 el('first').onclick=()=>switchTiming(false);
 el('last').onclick=()=>switchTiming(true);
 function transport(d){
+ if(d===coastDays[0])return 'Private car from Ubud to Sanur, depending on traffic';
+ if(d.base==='Sanur')return 'On foot or by bicycle along the beachfront';
+
  if(d===gili[0])return 'Car to DPS · 1½–3 h → flight to Lombok · about 45 min → driver to Bangsal · 1½–2½ h → speedboat · 10–20 min';
  if(d===lombok)return 'Speedboat to Bangsal · 10–20 min → car to the airport area · 1½–2½ h';
  if(d===arrivalLBJ)return 'Driver to DPS → flight to LBJ · about 1 h 10 → taxi to port → arranged boat · about 1 h';
@@ -163,7 +179,7 @@ function transport(d){
  if(d===buffer)return 'On foot around Menteng';
  return 'Local driver from the Ubud hotel and back';
 }
-let selected=3,map,layer,markerByPlace=new Map();
+let selected=4,map,layer,markerByPlace=new Map();
 function cost(r,it,extra) {
  const rows=[
  ['International flights',1800],['Domestic flights',r.flight-1800+(it.includes(gili[0])?170:0)],
@@ -292,8 +308,10 @@ function note(label){
 }
 const stamp=(i,o=routes[selected])=>Date.parse('2027-04-24')+(i-o.it.indexOf(jakarta))*ms;
 const iso=i=>new Date(stamp(i)).toISOString().slice(0,10);
-const titles=['Kri (Raja Ampat) & Ubud (Bali)','Ubud (Bali) & Gili Air','Kri (Raja Ampat), Ubud (Bali) & Gili Air','Ubud + Komodo Private Island'];
+const titles=['Kri (Raja Ampat) & Ubud (Bali)','Ubud (Bali) & Gili Air','Kri (Raja Ampat), Ubud (Bali) & Gili Air','Ubud + Komodo Private Island','Ubud & Sanur'];
 function headline(i,last){
+ if(i===4)return last?'Ubud → Sanur → Jakarta':'Jakarta → Ubud → Sanur';
+
  if(i===3)return last?'Ubud (Bali) → Komodo Private Island → Jakarta (Java)':'Jakarta (Java) → Komodo Private Island → Ubud (Bali)';
  const j='Jakarta (Java)',b='Ubud (Bali)',g='Gili Air → Lombok',k='Kri (Raja Ampat)';
  return (last?[[b,k,j],[b,g,j],[b,g,'Makassar (Sulawesi)',k,j]]:[[j,k,b],[j,b,g,j],[j,k,b,g,j]])[i].join(' → ');
@@ -314,6 +332,7 @@ function packing(r,last){
  if(selected===2)groups.push(['Extra island transfers',['Laundry sheets for two washes','Spare charging cable and extra toiletries']]);
  el('packTitle').textContent=r.it.length+' days · '+titles[selected];
  el('packInfo').textContent='Tick items as you pack. Progress stays in this browser for this route and wedding timing.';
+ if(selected===4)groups[3]=['Sanur beach days',['Swimwear and rash guard','Sunscreen and a hat','Sandals for the waterfront path']];
  const grid=el('packGrid');grid.replaceChildren();
  function progress(){el('packCount').textContent='Packing list · '+grid.querySelectorAll('input:checked').length+' of '+grid.querySelectorAll('input').length+' packed'}
  for(const [title,items] of groups){
@@ -338,6 +357,7 @@ const stays={
  [island]:[['Le Pirate Island Komodo'],['Le Pirate Island restaurant']],
  [town]:[['Meruorah Komodo Labuan Bajo','Seaesta Komodo'],['La Cucina Labuan Bajo','MadeInItaly Labuan Bajo']],
  'Central Jakarta':[['The Hermitage Jakarta','Morrissey Hotel Jakarta'],['Bunga Rampai','Tugu Kunstkring Paleis']],
+ Sanur:[['Hotels near Sanur Beach'],['Warungs near Sanur Beach']],
  Ubud:[['Bisma Eight Ubud','Alaya Resort Ubud'],['Hujan Locale','Warung Biah Biah']],
  'Gili Air':[['PinkCoco Gili Air','Mola2 Resort Gili Air'],['Warung Sunny','Mowie’s Gili Air']],
  'Kri Island':[['Kri Eco Resort','Koranu Fyak Bungalows'],[]],
@@ -382,6 +402,7 @@ Object.assign(pictures,{"food":["6/67/Bali_cuisine.jpg","Balinese cooking"],"tur
 const properties={"pool":["https://alayahotels.com/wp-content/uploads/2025/09/header-collection-ubud.jpg","Alaya Resort Ubud · Pool","https://www.alayahotels.com/alayaresortubud/"],"room":["https://alayahotels.com/wp-content/uploads/2025/11/Suite-King-Bedroom-View-1-e1770704635173.jpg","Alaya Resort Ubud · Suite","https://www.alayahotels.com/alayaresortubud/"],"paddy":["https://alayahotels.com/wp-content/uploads/2025/08/our-story-ubud-2.jpg","Alaya Resort Ubud · Rice fields","https://www.alayahotels.com/alayaresortubud/"],"table":["https://alayahotels.com/wp-content/uploads/2025/12/experience-dining-ubud-big-2.jpg","Alaya Resort Ubud · Dining terrace","https://www.alayahotels.com/alayaresortubud/"],"tea":["https://alayahotels.com/wp-content/uploads/2025/08/experience-wellness-3.jpg","Alaya Resort Ubud · Tea service","https://www.alayahotels.com/alayaresortubud/"],"spa":["https://alayahotels.com/wp-content/uploads/2025/08/experience-wellness-4.jpg","Alaya Resort Ubud · Spa","https://www.alayahotels.com/alayaresortubud/"],"canopy":["https://alayahotels.com/wp-content/uploads/2025/11/Alaya-Ubud_Desktop-Still.jpg","Alaya Resort Ubud · Gardens","https://www.alayahotels.com/alayaresortubud/"],"craft":["https://alayahotels.com/wp-content/uploads/2026/12/balinese-canang-making-1.jpg","Alaya Resort Ubud · Weaving an offering","https://www.alayahotels.com/alayaresortubud/"],"pinkpool":["https://www.pinkhotels.com/wp-content/uploads/pinkcoco-giliair-pool-11-1024x674-1-720x474.jpg","PinkCoco Gili Air · Pool","https://www.pinkhotels.com/pinkcoco-gili-air/"],"bike":["https://www.pinkhotels.com/wp-content/uploads/DSC1664-min.jpg","PinkCoco Gili Air · Bicycles","https://www.pinkhotels.com/pinkcoco-gili-air/"],"giliaerial":["https://www.pinkhotels.com/wp-content/uploads/DJI_0054-min.jpg","PinkCoco Gili Air · Beachfront","https://www.pinkhotels.com/pinkcoco-gili-air/"]};
 function story(d,i,it){
  const s=(title,images,...beats)=>({title,images,beats});
+ if(coastDays.includes(d)||inlandDays.includes(d))return s(d.title,[],...d.activities.map(a=>[a.time,a.note]));
  if(!i)return s(d===outbound?'From Berlin to Bali':'From Berlin to Jakarta',['berlin'],['Departure','Take the train to BER. Keep wedding clothes and a change of clothes in hand luggage.'],['Overnight',d===outbound?'Connect through a hub such as Doha and land in Bali tomorrow.':'Aim to arrive in Jakarta tomorrow with an evening free before the wedding.']);
  if(!d.base)return s('Back in Berlin',['home'],['Arrival','Collect your bags and take the airport train home. '+(routes===later?'Keep the next four days free for recovery before the 1 May race.':'Check the arrival time before planning the next working day.')]);
  if(d===jakarta)return s('The wedding in Jakarta',['jakarta'],['Before the ceremony','Leave the morning open. Confirm the venue and allow a generous taxi buffer.'],['Celebration','Keep the rest of the day for the wedding. The map marks central Jakarta until the venue is known.']);
@@ -449,11 +470,12 @@ function gallery(d,slides){
  frame.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-startY))show(dx<0?1:-1)},{passive:true});
  show(0);return box;
 }
-const covers=['pian','air','kri','bay'];
-const names=['Kri · Raja Ampat','Gili Air · Car-free island','Gili Air & Kri','Komodo Private Island'];
-const crossings=['2 h ferry + 30–60 min by boat each way','10–20 min by speedboat each way','Short Gili rides plus the 2 h Raja Ampat ferry','About 1 h by boat each way'];
+const covers=['pian','air','kri','bay','rice'];
+const names=['Kri · Raja Ampat','Gili Air · Car-free island','Gili Air & Kri','Komodo Private Island','Ubud & Sanur · No speedboats'];
+const crossings=['2 h ferry + 30–60 min by boat each way','10–20 min by speedboat each way','Short Gili rides plus the 2 h Raja Ampat ferry','About 1 h by boat each way','Flights and road transfers only'];
 function describeStay(base,after,again){
  switch(base){
+ case 'Sanur':return ['Sanur, Bali','Beach stay','Stay on Bali’s southeast coast for sunrise walks, cycling along the seafront and afternoons at the beach. Reach Sanur by road from Ubud.'];
  case 'Ubud':return ['Ubud, Bali','Inland Bali','In the foothills of central Bali, cafés and craft shops cluster around the palace. A short drive north, the streets give way to river valleys and rice terraces. Stay here for early walks through the paddies, market cooking and afternoons by a forest pool.'];
  case island:return ['Le Pirate Island','Komodo region','An hour by boat from Labuan Bajo, this small private island has beach huts, a shared restaurant and a reef you can explore from shore. You can spend the entire stay barefoot. The dramatic ridges of Padar and the pink sand of Komodo are a separate, optional day trip.'];
  case 'Kri Island':return ['Kri Island, Raja Ampat','Reef stay','Kri sits in the Dampier Strait, where currents bring schools of fish close to the jetties. Life here revolves around the tides, shared meals and snorkelling with a local guide. The famous limestone islands at Piaynemo require a longer boat trip, so keep that day flexible.'];
@@ -507,9 +529,9 @@ function render(){
  const last=routes===later;
  el('last').setAttribute('aria-pressed',String(last));
  el('first').setAttribute('aria-pressed',String(!last));
- el('timingInfo').textContent=last?'Fly into Bali, then reach Jakarta on 22 April. Leave on 25 April and aim to land in Berlin on 26 April, with four full days before the 1 May race.':'Leave Berlin on 22 April. All four trips return after the 1 May race.';
- const order=[3,0,1,2];
- const adventure=['High','Light','Highest','Moderate'];
+ el('timingInfo').textContent=last?'Fly into Bali, then reach Jakarta on 22 April. Leave on 25 April and aim to land in Berlin on 26 April, with four full days before the 1 May race.':'Leave Berlin on 22 April. All five trips return after the 1 May race.';
+ const order=[4,3,0,1,2];
+ const adventure=['High','Light','Highest','Moderate','Light'];
  el('route-comparison').replaceChildren(...order.map(i=>{
   const option=routes[i];
   const dates=node('div');
