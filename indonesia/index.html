@@ -21,17 +21,29 @@ body{background:#f9f8f3}header{position:relative;background:linear-gradient(95de
 @media(max-width:640px){header{padding:60px 0 72px}header p{font-size:1rem}.option{padding:15px}.option img{margin:-15px -15px 13px;width:calc(100% + 30px);height:143px}.beat p{font-size:.95rem}.grid{gap:20px}.day h3{font-size:1.95rem}.frame{aspect-ratio:1.6}}
 .tools{position:relative;display:flex;align-items:center;gap:12px;font-size:.86rem;padding:10px 0;background:var(--paper);border-bottom:1px solid var(--line)}#dayPick{width:0;flex:1;min-width:0;text-overflow:ellipsis;font-size:16px}.day{scroll-margin-top:65px}.option{scroll-margin:20px}.daynote summary{font-weight:500}#it-title:focus{outline:none}.tools a{font-weight:600}
 .legnav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.legnav a{background:white;border:1px solid var(--line);padding:7px 12px;border-radius:22px;font-size:.86rem;text-decoration:none}.legnav a:hover{background:#e5efdf}.area{background:#eaf0e6;border-radius:16px;padding:clamp(18px,3vw,28px);margin:24px 0 0;scroll-margin-top:14px}.area .eyebrow{color:#365c4a}.area h3{font:normal 1.9rem/1.13 Georgia,serif;letter-spacing:-.03em;margin:10px 0}.area p{margin:0;line-height:1.6}.area.transit{background:#f4eadd}.area.transit .eyebrow{color:#784627}
+.table-scroll{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.plan-table{width:100%;border-collapse:collapse;text-align:left}
+.plan-table th,.plan-table td{padding:.7rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+.plan-table thead th{background:#edf4e5;font-size:.9rem}
+.plan-table tbody tr:last-child>*{border-bottom:0}
+.plan-table [data-selected=true]{background:var(--lime)}
+.plan-table td span{display:block;white-space:nowrap}
+.plan-table caption{text-align:left;padding:.75rem .8rem;font-weight:700}
+.planning-status{display:flex;flex-wrap:wrap;gap:.4rem .8rem;margin:.85rem 0}
+.planning-status span{padding:.25rem .55rem;border-radius:6px;background:#edf4e5;font-size:.9rem}
+.planning-status .provisional{background:#f5ede0}
 </style>
 </head>
 <body>
 <a class="skip" href="#compare">Skip to itineraries</a>
 <header><div class="wrap"><div class="eyebrow">Indonesia &nbsp; / &nbsp; April 2027</div><h1>From rice fields<br>to coral reefs.</h1><p>A wedding in Jakarta, mornings in Ubud and four ways to explore the islands.</p><a href="#compare">Explore the routes ↓</a><a class="credit" href="https://commons.wikimedia.org/wiki/File:Pulau_Padar_1.jpg" target="_blank" rel="noopener">Padar Island ↗</a></div></header>
 <main class="wrap">
-<section class="section" id="compare"><h2>Choose your island stay</h2><p class="muted">The Jakarta wedding is on Saturday 24 April 2027. Our pick pairs the rice terraces of Ubud with four nights on a private island near Komodo.</p><div id="timing" role="group" aria-label="Wedding timing"><button id="last">Wedding last</button> <button id="first">Wedding first</button></div><p id="timingInfo" aria-live="polite"></p><p class="muted">Target 10 vacation days, maximum 12. We count Monday to Friday including travel days, excluding Berlin public holidays. Ascension Day (6 May 2027) saves one day on the wedding-first trips.</p><a class="jump" href="#it-title">Skip to the selected itinerary ↓</a><div id="options" class="grid" aria-label="Trip options"></div></section>
+<section class="section" id="compare"><h2>Choose your island stay</h2><p class="muted">The Jakarta wedding is on Saturday 24 April 2027. Our pick pairs the rice terraces of Ubud with four nights on a private island near Komodo.</p><div id="timing" role="group" aria-label="Wedding timing"><button id="last">Wedding last</button> <button id="first">Wedding first</button></div><p id="timingInfo" aria-live="polite"></p><p class="muted">Target 10 vacation days, maximum 12. We count Monday to Friday including travel days, excluding Berlin public holidays. Ascension Day (6 May 2027) saves one day on the wedding-first trips.</p><a class="jump" href="#it-title">Skip to the selected itinerary ↓</a><div class="planning-status" aria-label="Planning status"><span><strong>Fixed</strong> · Wedding in Jakarta, 24 April 2027</span><span class="provisional"><strong>To confirm</strong> · Flights and stays</span></div>
+<div class="table-scroll" role="region" aria-label="Scrollable route comparison" tabindex="0"><table class="plan-table"><caption>Compare routes</caption><thead><tr><th scope="col">Route</th><th scope="col">Travel dates</th><th scope="col">Trip length</th><th scope="col">Budget per person</th><th scope="col">Adventure</th><th scope="col">Overnight moves</th></tr></thead><tbody id="route-comparison"></tbody></table></div><div id="options" class="grid" aria-label="Trip options"></div></section>
 <section id="flightpanel" class="section panel"><div class="eyebrow">Revision <span class="rev"></span> · Flight plan</div><h2 id="window"></h2><details><summary id="leaveCount"></summary><p id="leaveDates"></p></details><p id="flights"></p><p id="ticket"></p><p>Dates are fixed for comparison. Check that the search shows two adults and the intended airports. Flights and transfer days are provisional. Check arrival dates, boat cutoffs and separate tickets before booking.</p><a href="#feedback" id="count">Review notes</a><p id="syncStatus" role="status">Notes stay on this device until you enable online saving.</p><button id="connectNotes">Share existing and future notes with the trip planner</button><button id="retrySync" hidden>Retry saving notes</button></section>
 <section class="section panel" id="packing"><div id="packTitle" class="eyebrow"></div><details><summary id="packCount">Packing list</summary><p class="muted" id="packInfo"></p><div id="packGrid"></div><div id="packNote"></div></details></section>
 <section class="layout section" aria-label="Itinerary and map">
-<div><h2 id="it-title" tabindex="-1">Day by day</h2><p id="route-summary" class="muted"></p><div class="tools"><select id="dayPick" aria-label="Jump to day"></select><a href="#flightpanel">Flights</a><a href="#packing">Packing</a><a href="#compare">Routes</a></div><nav class="legnav" id="legnav" aria-label="Jump to a stay"></nav><div id="days"></div></div>
+<div><h2 id="it-title" tabindex="-1">Day by day</h2><p id="route-summary" class="muted"></p><div class="tools"><select id="dayPick" aria-label="Jump to day"></select><a href="#flightpanel">Flights</a><a href="#packing">Packing</a><a href="#compare">Routes</a></div><nav class="legnav" id="legnav" aria-label="Jump to a stay"></nav><div class="table-scroll" role="region" aria-label="Scrollable overnight stops" tabindex="0"><table class="plan-table"><caption>Overnight stops</caption><thead><tr><th scope="col">Nights of</th><th scope="col">Base</th><th scope="col">Nights</th></tr></thead><tbody id="overnight-stops"></tbody></table></div><div id="days"></div></div>
 <aside class="map-panel panel" id="map-panel" tabindex="-1"><h3>Activity map</h3><div id="map" aria-label="Interactive itinerary map"></div><p id="pin" aria-live="polite">Select an activity to locate it.</p><a id="open-map" hidden target="_blank" rel="noopener noreferrer">Open location in Google Maps</a><p class="muted">Swipe the daily photos or use the arrows. Resort captions identify the property shown. Other photos illustrate the area or activity. Tap for credits and licensing. Hotel and dinner options are shortlists. Boat times are estimates. Pins are approximate meeting areas. Confirm the exact pickup or trailhead with your operator.</p></aside>
 </section>
 <section class="section panel"><h2>Estimated trip cost</h2><p class="muted">EUR per person, assuming two people share rooms and other joint costs. Includes international and domestic flights, accommodation, activities, meals, transfers and a 12% buffer. The option cards show a ±15% planning range.</p><ul class="budget" id="budget"></ul></section>
@@ -453,6 +465,31 @@ function describeStay(base,after,again){
  case 'Central Jakarta':return ['Jakarta, Java',again?'Overnight stop':'Wedding stay',again?'Back in Jakarta for one evening, choose a hotel near the airport or return to Menteng for a final Indonesian dinner. This overnight leaves a buffer between the Lombok flight and the journey home.':'Menteng is a leafy pocket of central Jakarta, with old villas, shaded parks and restaurants serving dishes from across Indonesia. It’s a comfortable base for the wedding, with time for dinner together. Check the venue before settling on a hotel, as traffic can make even short trips slow.'];
  }
 }
+function overnightStays(it){
+ const result=[];
+ it.forEach((day,index)=>{
+  if(!stays[day.base])return;
+  const previous=result.at(-1);
+  if(previous?.base===day.base && previous.end===index-1){
+   previous.end=index;
+  }else{
+   result.push({base:day.base,start:index,end:index});
+  }
+ });
+ return result;
+}
+function tableRow(heading,...cells){
+ const row=node('tr');
+ const header=node('th');
+ header.scope='row';
+ header.append(heading);
+ row.append(header,...cells.map(value=>{
+  const cell=node('td');
+  cell.append(value);
+  return cell;
+ }));
+ return row;
+}
 function areaIntro(it,i,number){
  const base=it[i].base;
  if(!stays[base]||it[i-1]?.base===base)return;
@@ -471,7 +508,24 @@ function render(){
  el('last').setAttribute('aria-pressed',String(last));
  el('first').setAttribute('aria-pressed',String(!last));
  el('timingInfo').textContent=last?'Fly into Bali, then reach Jakarta on 22 April. Leave on 25 April and aim to land in Berlin on 26 April, with four full days before the 1 May race.':'Leave Berlin on 22 April. All four trips return after the 1 May race.';
- el('options').replaceChildren(...[3,0,1,2].map((i,index)=>{const o=routes[i];
+ const order=[3,0,1,2];
+ const adventure=['High','Light','Highest','Moderate'];
+ el('route-comparison').replaceChildren(...order.map(i=>{
+  const option=routes[i];
+  const dates=node('div');
+  dates.append(node('span',date.format(stamp(0,option))),node('span','to '+date.format(stamp(option.it.length-1,option))));
+  const row=tableRow(names[i],dates,option.it.length+' days',cost(option,option.it,0).range,adventure[i],String(overnightStays(option.it).length-1));
+  row.dataset.selected=String(i===selected);
+  if(i===selected)row.firstChild.append(node('span','Selected','muted'));
+  return row;
+ }));
+ el('overnight-stops').replaceChildren(...overnightStays(it).map(({base,start,end})=>{
+  const nights=end-start+1;
+  const first=date.format(stamp(start));
+  const dateRange=nights===1?first:first+' – '+date.format(stamp(end));
+  return tableRow(dateRange,base,String(nights));
+ }));
+ el('options').replaceChildren(...order.map(i=>{const o=routes[i];
  const b=node('button',undefined,'option');
  b.setAttribute('aria-pressed',String(i===selected));
  const cover=node('img');const path=pictures[covers[i]][0];cover.alt=pictures[covers[i]][1];cover.src='https://upload.wikimedia.org/wikipedia/commons/thumb/'+path+'/960px-'+path.split('/').pop();if(i===3||i===0||i===1){const fallback=cover.src;cover.src=i===3?resortImages[0][0]:i===0?resortImages[13][0]:properties.giliaerial[0];cover.alt=names[i];cover.onerror=()=>{cover.onerror=()=>cover.remove();cover.src=fallback}}else cover.onerror=()=>cover.remove();
